@@ -4,12 +4,12 @@ public:
         int k = primes.size();
 
         vector<int> dp(n);
-        vector<int> idx(k, 0);
+        vector<int> idx(k,0);
         vector<long long> val(k);
 
         dp[0] = 1;
 
-        for(int j = 0; j < k; j++)
+        for(int j=0; j<k; j++)
             val[j] = primes[j];
 
         for(int i = 1; i < n; i++) {
