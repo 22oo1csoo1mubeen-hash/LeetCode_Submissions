@@ -2,17 +2,16 @@ class Solution {
 public:
     int maximumDifference(vector<int>& nums) {
         int n = nums.size();
-        int maxi = 0;
-        int diff = 0;
+        int mini = nums[0];
+        int maxi = -1;
 
-        for(int i=n-1; i>0; i--){
-            for(int j=i-1; j>=0; j--){
-                diff = nums[i]-nums[j];
-                maxi = max(maxi,diff);
-            }
+        for(int i=1; i<n; i++){
+            if(nums[i] > mini)
+                maxi = max(maxi,nums[i]-mini);
+            
+            mini = min(mini,nums[i]);
         }
 
-        if(maxi == 0) return -1;
         return maxi;
     }
 };
